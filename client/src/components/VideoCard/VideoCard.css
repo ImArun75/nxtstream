@@ -1,0 +1,319 @@
+.video-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+}
+
+.video-card .thumb-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.video-card .thumb-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.video-card:hover .thumb-wrapper img {
+    transform: scale(1.05);
+}
+
+.thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.video-card:hover .thumb-overlay {
+    opacity: 1;
+}
+
+.play-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.card-info {
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+.channel-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.card-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.card-channel {
+    font-size: 0.78rem;
+    color: var(--text-tertiary);
+    margin-bottom: 2px;
+}
+
+.card-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+.card-stats .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+}
+
+/* Trending card (horizontal) */
+.trending-card {
+    display: flex;
+    gap: 16px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.trending-card:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+}
+
+.trending-card .thumb-wrapper {
+    width: 260px;
+    min-width: 260px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.trending-card .thumb-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.trending-card .card-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.trending-card .card-title {
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Gaming card (vertical/tall) */
+.gaming-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.gaming-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.2);
+    border-color: var(--primary);
+}
+
+.gaming-card .thumb-wrapper {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+}
+
+.gaming-card .thumb-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.gaming-card:hover .thumb-wrapper img {
+    transform: scale(1.05);
+}
+
+.gaming-card .card-info {
+    padding: 10px 12px;
+}
+
+.gaming-card .card-title {
+    font-size: 0.85rem;
+}
+
+/* Skeleton */
+.skeleton-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.skeleton-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.skeleton-info {
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+.skeleton-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.skeleton-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skeleton-line {
+    height: 12px;
+    border-radius: 6px;
+}
+
+.skeleton-line.short {
+    width: 60%;
+}
+
+@media (max-width: 768px) {
+
+    .trending-card,
+    .history-card {
+        flex-direction: column;
+    }
+
+    .trending-card .thumb-wrapper,
+    .history-card .thumb-wrapper {
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
+/* History card (compact horizontal) */
+.history-card {
+    display: flex;
+    gap: 12px;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.history-card:hover {
+    border-color: var(--primary);
+    background: var(--bg-hover);
+}
+
+.history-card .thumb-wrapper {
+    width: 180px;
+    min-width: 180px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.history-card .card-title {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.history-card .card-channel {
+    font-size: 0.75rem;
+}
+
+/* Reaction Badge */
+.reaction-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: var(--radius-full);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reaction-badge.like {
+    color: #4ade80;
+}
+
+.reaction-badge.dislike {
+    color: #f87171;
+}
